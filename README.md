@@ -14,7 +14,7 @@ Write `p-model="$email"` and the field and your PHP state stay in sync, on Andro
 [![CI](https://img.shields.io/github/actions/workflow/status/push-in/pam-native-ui/ci.yml?branch=main&label=ci)](https://github.com/push-in/pam-native-ui/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/push-in/pam-native-ui?color=1f6feb)](LICENSE)
 
-[Install](#install) · [Quick example](#quick-example) · [Components](#components) · [Forms](#forms) · [Showcase](#showcase) · [Upgrading from 1.x](UPGRADE.md) · [Issues](https://github.com/push-in/pam-native-ui/issues)
+[Documentation](https://pamphp.com/packages/mobile-ui/) · [Install](#install) · [Quick example](#quick-example) · [Components](#components) · [Forms](#forms) · [Showcase](#showcase) · [Upgrading from 1.x](UPGRADE.md) · [Issues](https://github.com/push-in/pam-native-ui/issues)
 
 </div>
 
@@ -218,7 +218,7 @@ python3 tools/e2e_ios.py --layout > e2e-ios.json  # the same scenarios for the i
 - [1.0.8 audit: why 2.0](docs/audit-1.0.md)
 - [Changelog](CHANGELOG.md)
 - [PAM Native core](https://github.com/push-in/pam-native): runtime, renderer, navigation and platform modules
-- [PAM Native documentation](https://push-in.github.io/pam-docs/native/overview/): start here if you are new to native PHP applications
+- [PAM Native documentation](https://pamphp.com/native/overview/): start here if you are new to native PHP applications
 
 <a id="pam-ecosystem"></a>
 ## <picture><img src=".github/assets/icons/plug.svg" width="22" height="22" alt=""></picture> Part of the PAM ecosystem
@@ -234,6 +234,6 @@ PAM runs PHP natively on servers, desktops and phones. This repository is one pi
 | --- | --- | --- | --- |
 | the runtime and CLI | native desktop apps in PHP | native Android and iOS apps in PHP | every official package and plugin |
 
-<sub>Docs: [push-in.github.io/pam-docs](https://push-in.github.io/pam-docs/introduction/) · [Issues](https://github.com/push-in/pam-native-ui/issues)</sub>
+<sub>Docs: [pamphp.com](https://pamphp.com/introduction/) · [Issues](https://github.com/push-in/pam-native-ui/issues)</sub>
 
 <p align="center"><sub><a href="LICENSE">Apache-2.0</a>, see also <a href="LICENSING.md">LICENSING.md</a> · Made in Brazil by Pushin</sub></p>

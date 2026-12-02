@@ -14,8 +14,9 @@
         "php",
         "ui"
     ],
-    "homepage": "https://github.com/push-in/pam-native-ui",
+    "homepage": "https://pamphp.com/packages/mobile-ui/",
     "support": {
+        "docs": "https://pamphp.com/packages/mobile-ui/",
         "issues": "https://github.com/push-in/pam-native-ui/issues",
         "source": "https://github.com/push-in/pam-native-ui"
     },
