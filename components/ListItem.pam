@@ -15,7 +15,7 @@ use Pam\Native\Component;
  * One row of a list or settings section: optional leading icon or avatar,
  * title, subtitle and a trailing value, slot or chevron.
  *
- * <p-list-item title="Account" subtitle="dev@pam.dev" icon="info" chevron="true" @press="openAccount" />
+ * <p-list-item title="Account" subtitle="dev@example.com" icon="info" chevron="true" @press="openAccount" />
  */
 #[Tag('p-list-item')]
 #[Event('press', 'null')]
