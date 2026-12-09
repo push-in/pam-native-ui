@@ -141,8 +141,22 @@ class Device:
                 "bounds": "[{},{}][{},{}]".format(*visible),
                 "clickable": "true" if raw.get("clickable") else "false",
                 "package": self.package,
+                "kind": raw.get("kind", ""),
             })
         return found
+
+    def spinners(self, pad: int = 4) -> list[tuple[int, int, int, int]]:
+        """Bounds of every ActivityIndicator on screen. An indeterminate
+        spinner never idles, and with animations disabled it is drawn frozen
+        at whatever phase the first frame caught: the same within a run (so
+        animated_regions() cannot see it) but different between runs. Only
+        the layout snapshot names the node kind; a UI Automator dump does not."""
+        boxes = []
+        for node in self.nodes():
+            if node.get("kind") == "ACTIVITY_INDICATOR":
+                x1, y1, x2, y2 = bounds(node)
+                boxes.append((x1 - pad, y1 - pad, x2 + pad, y2 + pad))
+        return boxes
 
     def find(self, text: str | None = None, desc: str | None = None, prefix: bool = False, nodes: list[Node] | None = None) -> Node | None:
         wanted = text if text is not None else desc
@@ -349,6 +363,7 @@ class Suite:
         masks = [(0, 0, d.width, d.top_inset), (0, d.height - d.bottom_inset, d.width, d.height)]
         moving = [box for before, after in zip(captures, captures[1:]) for box in goldens.animated_regions(before, after)]
         masks += goldens.merge_nearby(moving)
+        masks += d.spinners()
         target = self.golden_dir / f"{name}.png"
         if self.update or not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
