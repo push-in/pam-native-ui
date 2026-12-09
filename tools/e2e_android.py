@@ -88,19 +88,30 @@ class Device:
         status = re.search(r"type=statusBars frame=\[\d+,\d+\]\[\d+,(\d+)\]", windows)
         return cutout, int(status.group(1)) if status else None
 
+    def plain_status_bar(self) -> int:
+        """Status bar height without a cutout: 24 dp (status_bar_height_default)."""
+        density = re.findall(r"density: (\d+)", self.adb("shell", "wm", "density"))
+        return round(24 * int(density[-1]) / 160) if density else 0
+
     def wait_display_settled(self, timeout: float = 60) -> None:
-        """Wait until the display has no cutout and the same status bar for 3 reads in a row."""
+        """Wait until the display has no cutout and a plain 24 dp status bar
+        for 3 reads in a row. The cutout overlay leaves the window manager
+        before the status bar shrinks: "no cutout" with the 128 px bar of the
+        cutout stays stable for several reads (runs 48424509314 and
+        48426960060), and an app launched then lays out under the tall bar."""
+        expected = self.plain_status_bar()
         deadline = time.time() + timeout
         last, stable = None, 0
         while time.time() < deadline:
             state = self.display_state()
-            stable = stable + 1 if state == last and not state[0] and state[1] else 0
+            plain = not state[0] and state[1] is not None and (not expected or abs(state[1] - expected) <= 1)
+            stable = stable + 1 if state == last and plain else 0
             if stable >= 2:
                 print(f"INFO display settled: no cutout, status bar bottom {state[1]} px", flush=True)
                 return
             last = state
             time.sleep(1)
-        print(f"WARN display not settled after {timeout:.0f} s (cutout, status bar bottom): {last}", flush=True)
+        print(f"WARN display not settled after {timeout:.0f} s (cutout, status bar bottom; expected {expected} px): {last}", flush=True)
 
     def launch(self) -> None:
         self.adb("shell", "am", "force-stop", self.package)
