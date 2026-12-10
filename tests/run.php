@@ -88,7 +88,7 @@ $form = new SignUp();
 $assert(!$form->validate(), 'An empty sign-up form fails.');
 $assert($form->error('terms') !== null && $form->error('seats') !== null, 'Accepted and Between report errors.');
 $assert($form->error('handle') === 'Lowercase only.' && $form->error('plan') !== null, 'Pattern and OneOf report errors.');
-$form->fill(['email' => 'dev@pam.dev', 'terms' => true, 'seats' => 3, 'handle' => 'pam', 'plan' => 'a']);
+$form->fill(['email' => 'dev@example.com', 'terms' => true, 'seats' => 3, 'handle' => 'pam', 'plan' => 'a']);
 $assert($form->validate(), 'A complete sign-up form passes.');
 
 // ------------------------------------------------- components on the renderer

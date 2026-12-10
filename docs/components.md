@@ -395,7 +395,7 @@ One row of a list or settings section: optional leading icon or avatar,
 title, subtitle and a trailing value, slot or chevron.
 
 ```xml
-<p-list-item title="Account" subtitle="dev@pam.dev" icon="info" chevron="true" @press="openAccount" />
+<p-list-item title="Account" subtitle="dev@example.com" icon="info" chevron="true" @press="openAccount" />
 ```
 
 | Prop | Type | Default |
@@ -447,7 +447,7 @@ Grouped list section (settings style) with an optional header and footer.
 
 ```xml
 <p-section title="Account" footer="Signed in on this device.">
-<p-list-item title="Email" value="dev@pam.dev" />
+<p-list-item title="Email" value="dev@example.com" />
 </p-section>
 ```
 

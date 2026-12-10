@@ -75,13 +75,13 @@ def forms() -> list[dict]:
         {"expect": "Enter your email."},
         {"shot": "forms-errors"},
         {"tapField": "Name, required"}, {"type": "Ada Lovelace"},
-        {"tapField": "Email, required"}, {"type": "ada@pam.dev"},
+        {"tapField": "Email, required"}, {"type": "ada@example.com"},
         {"tapField": "Password, required"}, {"type": "analytical\n"}, {"dismissKeyboard": True},
         {"tap": "Role, required, none selected"}, {"tap": "Developer"},
         {"tap": "I accept the terms"},
         {"tap": "Create account"},
         {"swipe": "down"},
-        {"waitFor": "Account created for ada@pam.dev", "timeout": 8},
+        {"waitFor": "Account created for ada@example.com", "timeout": 8},
         {"shot": "forms-done"},
     ]
 

@@ -494,7 +494,7 @@ class Suite:
         d.tap(desc="Name, required")
         d.type("Ada Lovelace")
         d.tap(desc="Email, required")
-        d.type("ada@pam.dev")
+        d.type("ada@example.com")
         d.tap(desc="Password, required")
         d.type("analytical")
         d.back()
@@ -503,7 +503,7 @@ class Suite:
         d.tap(desc="I accept the terms")
         d.tap(desc="Create account")
         d.top()
-        d.wait_for(text="Account created for ada@pam.dev", timeout=6)
+        d.wait_for(text="Account created for ada@example.com", timeout=6)
         self.check("form submit", True)
 
     # -- Events: every declared event reaches PHP --------------------------------

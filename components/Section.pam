@@ -13,7 +13,7 @@ use Pam\Native\Component;
  * Grouped list section (settings style) with an optional header and footer.
  *
  * <p-section title="Account" footer="Signed in on this device.">
- *     <p-list-item title="Email" value="dev@pam.dev" />
+ *     <p-list-item title="Email" value="dev@example.com" />
  * </p-section>
  */
 #[Tag('p-section')]
